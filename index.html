@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sarath Radhakrishnan | Operations, Analytics & Sales</title>
+<meta name="description" content="Portfolio of Sarath Radhakrishnan: MBA with experience in loan operations, fraud and claims analytics, business development, FMCG field sales and freight documentation. Based in Chennai, open to relocate.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0e1020;
+    --bg-2:#151833;
+    --bg-3:#1d2147;
+    --ink:#eef0fb;
+    --muted:#a2a8c9;
+    --line:rgba(255,255,255,.10);
+    --card:rgba(255,255,255,.045);
+    --teal:#35e0c2;
+    --coral:#ff7a59;
+    --violet:#8b7bff;
+    --radius:18px;
+    --serif:'DM Serif Display',Georgia,serif;
+    --sans:'Space Grotesk',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:84px}
+  body{font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1140px;margin:0 auto;padding:0 24px}
+  section{padding:100px 0;position:relative}
+  h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.1}
+  .tag{display:inline-block;font-size:.76rem;letter-spacing:.2em;text-transform:uppercase;color:var(--teal);font-weight:600;margin-bottom:16px}
+  h2{font-size:clamp(2rem,4.4vw,3rem);margin-bottom:14px}
+  .lead{color:var(--muted);max-width:620px;margin-bottom:46px}
+
+  /* background glow */
+  .glow{position:fixed;inset:0;pointer-events:none;z-index:-1;
+    background:
+      radial-gradient(700px 500px at 90% -5%,rgba(139,123,255,.20),transparent 60%),
+      radial-gradient(600px 500px at -5% 40%,rgba(53,224,194,.10),transparent 60%),
+      radial-gradient(600px 500px at 100% 90%,rgba(255,122,89,.10),transparent 60%)}
+
+  /* NAV */
+  nav{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(14,16,32,.72);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:66px}
+  .logo{font-family:var(--serif);font-size:1.35rem}
+  .logo b{color:var(--coral);font-weight:400}
+  .links{display:flex;gap:28px;font-size:.92rem;color:var(--muted)}
+  .links a:hover{color:var(--teal)}
+  .menu-btn{display:none;background:none;border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:6px 14px;font:inherit;font-size:.9rem;cursor:pointer}
+
+  /* HERO */
+  .hero{min-height:100vh;display:flex;align-items:center;padding:120px 0 70px}
+  .hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:56px;align-items:center}
+  .hello{display:inline-flex;gap:10px;align-items:center;font-size:.85rem;color:var(--muted);padding:7px 15px;border:1px solid var(--line);border-radius:999px;background:var(--card);margin-bottom:26px}
+  .hello i{width:8px;height:8px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 4px rgba(53,224,194,.18)}
+  .hero h1{font-size:clamp(2.8rem,7vw,5.2rem);margin-bottom:22px}
+  .hero h1 span{background:linear-gradient(90deg,var(--teal),var(--violet) 55%,var(--coral));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p{color:var(--muted);font-size:1.1rem;max-width:560px;margin-bottom:32px}
+  .cta{display:flex;flex-wrap:wrap;gap:14px}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:14px 26px;border-radius:999px;font-weight:600;font-size:.95rem;border:1px solid transparent;cursor:pointer;font-family:inherit;transition:transform .2s,box-shadow .2s,border-color .2s,color .2s}
+  .btn.primary{background:var(--teal);color:#06231d}
+  .btn.primary:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(53,224,194,.32)}
+  .btn.ghost{background:var(--card);border-color:var(--line)}
+  .btn.ghost:hover{border-color:var(--coral);color:var(--coral)}
+
+  /* hero card */
+  .id-card{background:linear-gradient(160deg,var(--bg-3),var(--bg-2));border:1px solid var(--line);border-radius:26px;padding:30px;box-shadow:0 30px 70px rgba(0,0,0,.4);position:relative}
+  .avatar{width:84px;height:84px;border-radius:22px;background:linear-gradient(135deg,var(--teal),var(--violet) 60%,var(--coral));display:grid;place-items:center;font-family:var(--serif);font-size:2.2rem;color:#0e1020;margin-bottom:20px}
+  .id-card h3{font-size:1.6rem;margin-bottom:4px}
+  .id-card .role{color:var(--teal);font-size:.92rem;margin-bottom:20px}
+  .id-row{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--line);font-size:.9rem}
+  .id-row span{color:var(--muted)}
+  .id-row b{font-weight:500;text-align:right}
+
+  /* stats */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:70px}
+  .stat{border:1px solid var(--line);background:var(--card);border-radius:var(--radius);padding:24px}
+  .stat strong{display:block;font-family:var(--serif);font-size:2.6rem;line-height:1;margin-bottom:6px;background:linear-gradient(90deg,var(--teal),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .stat span{color:var(--muted);font-size:.88rem}
+
+  /* About */
+  .about{display:grid;grid-template-columns:1fr 1fr;gap:50px}
+  .about p{color:var(--muted);margin-bottom:16px}
+  .about p b{color:var(--ink);font-weight:600}
+  .strengths{display:grid;gap:14px}
+  .strength{display:flex;gap:16px;padding:18px 20px;border:1px solid var(--line);border-radius:var(--radius);background:var(--card);transition:transform .25s,border-color .25s}
+  .strength:hover{transform:translateX(6px);border-color:rgba(53,224,194,.5)}
+  .strength .ic{flex:0 0 42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:1.15rem;background:rgba(139,123,255,.16)}
+  .strength b{display:block}
+  .strength small{color:var(--muted)}
+
+  /* Skills */
+  .skill-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .skill{padding:28px;border:1px solid var(--line);border-radius:var(--radius);background:var(--card);position:relative;overflow:hidden;transition:transform .25s,border-color .25s}
+  .skill::before{content:"";position:absolute;left:0;top:0;height:3px;width:100%;background:var(--c,var(--teal))}
+  .skill:hover{transform:translateY(-5px);border-color:var(--c,var(--teal))}
+  .skill h3{font-size:1.35rem;margin-bottom:14px}
+  .skill ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+  .skill li{font-size:.82rem;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.06);color:#d3d7ee}
+
+  /* Experience */
+  .filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:36px}
+  .chip{font:inherit;font-size:.88rem;padding:9px 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--muted);cursor:pointer;transition:all .2s}
+  .chip:hover{color:var(--ink);border-color:var(--teal)}
+  .chip.active{background:var(--teal);color:#06231d;border-color:var(--teal);font-weight:600}
+  .xp-list{display:grid;gap:20px}
+  .xp{display:grid;grid-template-columns:200px 1fr;gap:28px;padding:30px;border:1px solid var(--line);border-radius:22px;background:var(--card);transition:border-color .25s,opacity .3s,transform .3s}
+  .xp:hover{border-color:rgba(139,123,255,.55)}
+  .xp.hide{display:none}
+  .xp .when{color:var(--coral);font-weight:600;font-size:.88rem;letter-spacing:.04em}
+  .xp .where{color:var(--muted);font-size:.85rem;margin-top:6px}
+  .xp h3{font-size:1.5rem;margin-bottom:2px}
+  .xp .org{color:var(--teal);font-size:.95rem;margin-bottom:14px}
+  .xp ul{list-style:none;display:grid;gap:9px}
+  .xp li{position:relative;padding-left:22px;color:#cdd1ea;font-size:.95rem}
+  .xp li::before{content:"";position:absolute;left:0;top:.72em;width:10px;height:2px;background:var(--violet)}
+  .xp .now{display:inline-block;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;background:rgba(53,224,194,.16);color:var(--teal);padding:3px 10px;border-radius:999px;margin-left:8px;vertical-align:middle;font-family:var(--sans);font-weight:600}
+
+  /* Highlight */
+  .spotlight{border:1px solid rgba(255,122,89,.4);border-radius:26px;padding:44px;background:linear-gradient(135deg,rgba(255,122,89,.10),rgba(139,123,255,.08));display:grid;grid-template-columns:.9fr 1.1fr;gap:44px;align-items:center}
+  .spotlight h3{font-size:2rem;margin-bottom:12px}
+  .spotlight .tag{color:var(--coral)}
+  .spotlight p{color:var(--muted)}
+  .steps{display:grid;gap:12px}
+  .steps div{display:grid;grid-template-columns:96px 1fr;gap:14px;padding:15px 18px;border-radius:14px;background:rgba(14,16,32,.55);border:1px solid var(--line)}
+  .steps b{color:var(--coral);font-size:.76rem;letter-spacing:.14em;text-transform:uppercase;padding-top:3px}
+  .steps span{font-size:.94rem;color:#d3d7ee}
+
+  /* Credentials */
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  .panel{border:1px solid var(--line);border-radius:var(--radius);background:var(--card);padding:30px}
+  .panel h3{font-size:1.5rem;margin-bottom:18px}
+  .edu{padding:16px 0;border-top:1px solid var(--line)}
+  .edu:first-of-type{border-top:none;padding-top:0}
+  .edu b{display:block;font-weight:600}
+  .edu small{color:var(--muted)}
+  .certs{list-style:none;display:grid;gap:10px}
+  .certs li{display:flex;gap:12px;align-items:center;padding:12px 14px;background:rgba(255,255,255,.045);border-radius:12px;font-size:.94rem}
+  .certs li::before{content:"✓";flex:0 0 22px;height:22px;border-radius:50%;background:rgba(53,224,194,.18);color:var(--teal);display:grid;place-items:center;font-size:.72rem}
+
+  /* Beyond */
+  .beyond{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .beyond .panel{padding:26px}
+  .beyond h3{font-size:1.25rem;margin-bottom:10px}
+  .beyond p{color:var(--muted);font-size:.93rem;margin-bottom:8px}
+
+  /* Contact */
+  .contact{text-align:center}
+  .contact h2{font-size:clamp(2.2rem,5.5vw,3.6rem)}
+  .contact .lead{margin:0 auto 36px}
+  .contact .cta{justify-content:center}
+  .contact small{display:block;margin-top:28px;color:var(--muted)}
+
+  footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-size:.85rem}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .reveal{opacity:1;transform:none;transition:none}
+  }
+
+  @media (max-width:920px){
+    section{padding:74px 0}
+    .hero-grid,.about,.two,.spotlight{grid-template-columns:1fr}
+    .skill-grid,.beyond{grid-template-columns:1fr}
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .xp{grid-template-columns:1fr;gap:12px}
+    .steps div{grid-template-columns:1fr;gap:4px}
+    .spotlight{padding:30px}
+    .menu-btn{display:block}
+    .links{display:none;position:absolute;top:66px;left:0;right:0;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--line);padding:6px 24px 16px}
+    .links.open{display:flex}
+    .links a{padding:13px 0;border-bottom:1px solid var(--line)}
+  }
+  @media print{
+    nav,.menu-btn,.cta,.filters,.glow{display:none}
+    body{background:#fff;color:#000}
+    .reveal{opacity:1;transform:none}
+    .xp.hide{display:grid}
+  }
+</style>
+</head>
+<body>
+<div class="glow"></div>
+
+<nav>
+  <div class="wrap">
+    <a href="#top" class="logo">Sarath<b>.</b></a>
+    <button class="menu-btn" id="menuBtn" aria-label="Toggle menu" aria-expanded="false">Menu</button>
+    <div class="links" id="links">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#experience">Experience</a>
+      <a href="#credentials">Credentials</a>
+      <a href="#beyond">Beyond work</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <div class="hello"><i></i> Chennai · Open to relocate</div>
+        <h1>Accuracy in operations. <span>Energy in sales.</span></h1>
+        <p>I'm Sarath Radhakrishnan, an MBA graduate with experience across loan operations, fraud and claims analytics, business development, FMCG field sales and freight documentation.</p>
+        <div class="cta">
+          <a class="btn primary" href="#contact">Let's connect →</a>
+          <a class="btn ghost" href="#experience">See my experience</a>
+        </div>
+      </div>
+
+      <aside class="id-card reveal">
+        <div class="avatar">S</div>
+        <h3>Sarath Radhakrishnan</h3>
+        <div class="role">Senior Officer, Loan Operations</div>
+        <div class="id-row"><span>Currently at</span><b>Standard Chartered GBS</b></div>
+        <div class="id-row"><span>Education</span><b>MBA · B.Com</b></div>
+        <div class="id-row"><span>Base</span><b>Mogappair East, Chennai</b></div>
+        <div class="id-row"><span>Languages</span><b>English · Tamil · Malayalam</b></div>
+      </aside>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><strong>5+</strong><span>Years of professional experience</span></div>
+      <div class="stat"><strong>5</strong><span>Organisations across banking, sales and freight</span></div>
+      <div class="stat"><strong>6</strong><span>Certifications and diplomas</span></div>
+      <div class="stat"><strong>2016</strong><span>Regular blood donor since</span></div>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap">
+    <span class="tag">About me</span>
+    <h2 class="reveal">A career built across five different floors</h2>
+    <p class="lead reveal">From a container freight station to a global bank, I've worked where precision, people and targets all matter.</p>
+    <div class="about">
+      <div class="reveal">
+        <p>I started in <b>freight documentation</b>, where I spotted a recurring cargo-labeling error behind customs delays and helped fix the protocol.</p>
+        <p>I then moved through <b>FMCG field sales</b>, <b>EdTech business development</b> and <b>fraud and claims analytics</b>, before joining <b>Standard Chartered</b> in loan operations, where I handle settlements, client letters and loan reporting.</p>
+        <p>Outside work I'm a regular blood donor, a former fitness trainer and a cultural-event coordinator and performer. I like being useful to the people around me.</p>
+      </div>
+      <div class="strengths reveal">
+        <div class="strength"><div class="ic">🔍</div><div><b>Analytical eye</b><small>Pattern, root-cause and risk analysis</small></div></div>
+        <div class="strength"><div class="ic">📑</div><div><b>Document precision</b><small>Loan, client and freight documentation</small></div></div>
+        <div class="strength"><div class="ic">🤝</div><div><b>People and sales</b><small>Consultative selling, retailers, institutions</small></div></div>
+        <div class="strength"><div class="ic">⚖️</div><div><b>Compliance minded</b><small>Policy, regulation and timeline adherence</small></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <span class="tag">Skills</span>
+    <h2 class="reveal">What I do well</h2>
+    <p class="lead reveal">Drawn from the roles on my resume, grouped by the kind of work.</p>
+    <div class="skill-grid">
+      <div class="skill reveal" style="--c:var(--teal)">
+        <h3>Banking Operations</h3>
+        <ul><li>Personal, auto &amp; mortgage loans</li><li>Loan settlements</li><li>Full &amp; part settlements</li><li>Transaction monitoring</li><li>Loan reporting &amp; records</li><li>Clearance, liability &amp; NOC letters</li></ul>
+      </div>
+      <div class="skill reveal" style="--c:var(--violet)">
+        <h3>Fraud &amp; Claims Analytics</h3>
+        <ul><li>Suspicious transaction review</li><li>Dispute investigation</li><li>Claim validation</li><li>Fraud detection tools</li><li>Case management systems</li><li>Data analysis</li></ul>
+      </div>
+      <div class="skill reveal" style="--c:var(--coral)">
+        <h3>Sales &amp; Business Development</h3>
+        <ul><li>Consultative selling</li><li>Revenue targets</li><li>Institution onboarding</li><li>Retailer &amp; wholesaler relationships</li><li>Order taking</li><li>Merchandising &amp; planograms</li></ul>
+      </div>
+      <div class="skill reveal" style="--c:var(--violet)">
+        <h3>Stock &amp; Distribution</h3>
+        <ul><li>Stock-level monitoring</li><li>Returns &amp; expiry management</li><li>Territory availability</li><li>Product movement</li></ul>
+      </div>
+      <div class="skill reveal" style="--c:var(--coral)">
+        <h3>Freight Documentation</h3>
+        <ul><li>Shipment documentation</li><li>Cargo labeling checks</li><li>Customs-delay root cause</li></ul>
+      </div>
+      <div class="skill reveal" style="--c:var(--teal)">
+        <h3>Tools &amp; Tech</h3>
+        <ul><li>SAP – Production Planning</li><li>SAP – Material Management</li><li>MySQL HeatWave</li><li>Digital Marketing (Google)</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <span class="tag">Experience</span>
+    <h2 class="reveal">Where I've worked</h2>
+    <p class="lead reveal">Filter by the kind of work you care about.</p>
+
+    <div class="filters" id="filters">
+      <button class="chip active" data-f="all">All</button>
+      <button class="chip" data-f="banking">Banking &amp; Analytics</button>
+      <button class="chip" data-f="sales">Sales</button>
+      <button class="chip" data-f="freight">Freight</button>
+      <button class="chip" data-f="fitness">Fitness</button>
+    </div>
+
+    <div class="xp-list">
+      <article class="xp reveal" data-c="banking">
+        <div><div class="when">Feb 2023 – Present</div><div class="where">Chennai, India</div></div>
+        <div>
+          <h3>Senior Officer <span class="now">Current</span></h3>
+          <div class="org">Standard Chartered Global Business Services · ME Loan Operations</div>
+          <ul>
+            <li>Work on personal, auto and mortgage loans.</li>
+            <li>Prepare loan documents, including loan estimates and closing disclosures (settlements), and prepare and analyse loan reports while maintaining accurate records.</li>
+            <li>Prepare clearance letters, liability letters, no-liability letters and NOCs for client requirements.</li>
+            <li>Process full and part settlements of loans and monitor customers' account transactions.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="xp reveal" data-c="banking">
+        <div><div class="when">Jun 2021 – Feb 2023</div><div class="where">Chennai, India</div></div>
+        <div>
+          <h3>Operations Analytics (Fraud &amp; Claims)</h3>
+          <div class="org">Wells Fargo India Solutions Pvt Ltd</div>
+          <ul>
+            <li>Investigated suspicious transactions, customer disputes and potential fraud cases to identify patterns, root causes and risk factors.</li>
+            <li>Reviewed and validated customer claims in line with company policies, regulatory guidelines and timelines.</li>
+            <li>Used fraud detection tools, case management systems and data analysis to assess risk and make informed decisions.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="xp reveal" data-c="sales">
+        <div><div class="when">Dec 2020</div><div class="where">Chennai, India</div></div>
+        <div>
+          <h3>Business Development Executive</h3>
+          <div class="org">BYJU'S · Educational technology</div>
+          <ul>
+            <li>Assisted students and parents in the region with downloading the app, using a consultative selling approach.</li>
+            <li>Developed and executed sales strategies to achieve quarterly and annual revenue targets.</li>
+            <li>Identified and onboarded schools, coaching centres and educational institutions to expand the app's user base and revenue.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="xp reveal" data-c="sales">
+        <div><div class="when">Jan 2020 – Jun 2020</div><div class="where">Chennai, India</div></div>
+        <div>
+          <h3>Operations Analytics</h3>
+          <div class="org">Bhawar Sales Corporation · FMCG Distribution</div>
+          <ul>
+            <li>Managed P&amp;G products and ensured they reached the right person at the right time.</li>
+            <li>Supported field sales by visiting retail outlets, taking orders, updating stock requirements and ensuring availability across assigned territories.</li>
+            <li>Maintained strong relationships with retailers and wholesalers to drive consistent order flow and brand visibility.</li>
+            <li>Monitored stock levels, returns, expiry management and product movement to minimise losses and maintain outlet hygiene.</li>
+            <li>Ensured proper merchandising, planogram compliance and shelf arrangement for all FMCG products supplied.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="xp reveal" data-c="freight">
+        <div><div class="when">May 2017 – Jul 2017</div><div class="where">Internship</div></div>
+        <div>
+          <h3>Documentation Process Intern</h3>
+          <div class="org">Triway Container Freight Station</div>
+          <ul>
+            <li>Handled documentation processes for freight shipments.</li>
+            <li>Discovered a repeated cargo-labeling discrepancy that led to customs clearance delays, flagged it to supervisors, helped update the documentation protocol and reduced processing time for future shipments.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="xp reveal" data-c="fitness">
+        <div><div class="when">2015 – 2016</div><div class="where">Part time · Chennai, India</div></div>
+        <div>
+          <h3>Fitness Trainer</h3>
+          <div class="org">GetFit Fitness Studio</div>
+          <ul>
+            <li>Designed customised workout programs tailored to clients' fitness levels, goals and medical considerations.</li>
+            <li>Monitored client performance, adjusted programs as needed and provided motivation and accountability.</li>
+            <li>Managed gym equipment setup, sanitisation and daily floor supervision.</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="spotlight reveal">
+      <div>
+        <span class="tag">Featured story</span>
+        <h3>The labeling error behind the delays</h3>
+        <p>An internship moment that shaped how I work: notice the pattern, escalate it, fix the process.</p>
+      </div>
+      <div class="steps">
+        <div><b>Noticed</b><span>A repeated cargo-labeling discrepancy was leading to customs clearance delays.</span></div>
+        <div><b>Escalated</b><span>Flagged the issue to supervisors.</span></div>
+        <div><b>Fixed</b><span>Helped update the documentation protocol.</span></div>
+        <div><b>Outcome</b><span>Reduced processing time for future shipments.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="credentials">
+  <div class="wrap">
+    <span class="tag">Credentials</span>
+    <h2 class="reveal">Education &amp; certifications</h2>
+    <p class="lead reveal">Management and commerce degrees, plus certifications in operations, ERP, data, marketing and fitness.</p>
+    <div class="two">
+      <div class="panel reveal">
+        <h3>Education</h3>
+        <div class="edu"><b>Master of Business Administration (MBA)</b><small>Sankara Institute of Management Science, Coimbatore · 2020</small></div>
+        <div class="edu"><b>Bachelor of Commerce (B.Com)</b><small>Dr. M.G.R. Educational and Research Institute, Chennai · 2018</small></div>
+      </div>
+      <div class="panel reveal">
+        <h3>Certifications</h3>
+        <ul class="certs">
+          <li>Operations Management</li>
+          <li>SAP – Production Planning</li>
+          <li>SAP – Material Management</li>
+          <li>Digital Marketing – Google</li>
+          <li>MySQL HeatWave Implementation Certified</li>
+          <li>Diploma in Advanced Fitness – Certified Fitness Trainer</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="beyond">
+  <div class="wrap">
+    <span class="tag">Beyond work</span>
+    <h2 class="reveal">Community &amp; culture</h2>
+    <p class="lead reveal">Volunteering, giving and performing.</p>
+    <div class="beyond">
+      <div class="panel reveal">
+        <h3>🩸 Regular blood donor</h3>
+        <p>2016 – Present, through the Tamil Nadu State AIDS Control Society, Tamil Nadu State Blood Transfusion Council and Rotary Club of Chennai, and in UG and PG college.</p>
+        <p>Donated through certified camps and took part in awareness initiatives promoting voluntary donation in communities and educational institutions.</p>
+      </div>
+      <div class="panel reveal">
+        <h3>💉 Vaccination volunteer</h3>
+        <p>Volunteer in the Vaccination Department at Kauvery Multi-Speciality Hospital, Chennai (October 2020), promoting COVID-19 vaccination.</p>
+      </div>
+      <div class="panel reveal">
+        <h3>🎭 Events &amp; stage</h3>
+        <p>Event Coordinator for NAYA 2K19 (PG), a cultural event, especially for dance.</p>
+        <p>Performed in multiple stage events and cultural programs representing college.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <span class="tag">Contact</span>
+    <h2 class="reveal">Let's talk.</h2>
+    <p class="lead reveal">Whether it's operations, analytics or sales, I'd be glad to hear about the opportunity.</p>
+    <div class="cta reveal">
+      <a class="btn primary" href="mailto:sarathkannan619@gmail.com">✉ sarathkannan619@gmail.com</a>
+      <a class="btn ghost" href="tel:+917871212293">☎ +91 78712 12293</a>
+    </div>
+    <small>Mogappair East, Chennai · Open to relocate</small>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="year">2026</span> Sarath Radhakrishnan</span>
+    <span>Operations · Analytics · Sales</span>
+  </div>
+</footer>
+
+<script>
+  // Mobile menu
+  const btn = document.getElementById('menuBtn');
+  const links = document.getElementById('links');
+  btn.addEventListener('click', () => {
+    const open = links.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open);
+  });
+  links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    links.classList.remove('open');
+    btn.setAttribute('aria-expanded', 'false');
+  }));
+
+  // Experience filter
+  const chips = document.querySelectorAll('.chip');
+  const cards = document.querySelectorAll('.xp');
+  chips.forEach(chip => chip.addEventListener('click', () => {
+    chips.forEach(c => c.classList.remove('active'));
+    chip.classList.add('active');
+    const f = chip.dataset.f;
+    cards.forEach(card => {
+      card.classList.toggle('hide', f !== 'all' && card.dataset.c !== f);
+    });
+  }));
+
+  // Scroll reveal
+  const items = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.1 });
+    items.forEach(el => io.observe(el));
+  } else {
+    items.forEach(el => el.classList.add('in'));
+  }
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
